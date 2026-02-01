@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto;">
+    <div class="card" id="quiz-setup">
+        <h2 style="text-align: center; margin-bottom: 20px;">Review & Quiz</h2>
+        <p style="text-align: center;">Test your knowledge on recently learned topics.</p>
+
+        <div style="display: flex; justify-content: center; gap: 10px; margin-top: 30px;">
+            <input type="text" id="quiz-topic" placeholder="Enter ANY topic (e.g. Physics)"
+                style="background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px; color: white;">
+            <button onclick="startQuiz(document.getElementById('quiz-topic').value || 'General')" class="btn">Start
+                Quiz</button>
+        </div>
+    </div>
+
+    <div id="quiz-container" class="card" style="display: none;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+            <span style="font-weight: 600; color: var(--accent);">Question <span id="q-number">1</span></span>
+            <span style="color: var(--text-muted);">Score: <span id="score">0</span></span>
+        </div>
+
+        <h3 id="question-text" style="font-size: 1.4rem; margin-bottom: 25px;">...</h3>
+
+        <div id="options-container" style="display: flex; flex-direction: column; gap: 12px;">
+            <!-- Options will be injected here -->
+        </div>
+    </div>
+
+    <div id="quiz-result" class="card" style="display: none; text-align: center;">
+        <h2 style="font-size: 3rem; margin-bottom: 10px;">🎉</h2>
+        <h2>Quiz Completed!</h2>
+        <p>You scored <span id="final-score" style="color: var(--primary); font-weight: bold;"></span></p>
+        <button onclick="location.reload()" class="btn" style="margin-top: 20px;">Back to Menu</button>
+    </div>
+</div>
+{% endblock %}

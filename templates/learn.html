@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card" style="height: 80vh; display: flex; flex-direction: column;">
+    <div
+        style="display: flex; gap: 10px; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: var(--border);">
+        <h2 style="margin:0;"><span style="color: var(--primary);">AI</span> Tutor</h2>
+        <div style="margin-left: auto; display: flex; gap: 10px;">
+            <select id="language">
+                <option value="en" selected>English</option>
+                <option value="es">Español</option>
+                <option value="fr">Français</option>
+                <option value="hi">Hindi</option>
+            </select>
+            <select id="difficulty">
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+            </select>
+        </div>
+    </div>
+
+    <div id="chat-box" class="chat-container">
+        <div class="message ai-msg">
+            Hello! I'm your AI learning companion. Ask me about **any topic**, or **upload a document** for me to
+            analyze.
+        </div>
+    </div>
+
+    <div class="input-area" style="align-items: center;">
+        <label for="file-upload" class="btn btn-secondary"
+            style="padding: 10px; margin-right: 5px; cursor: pointer;">📎</label>
+        <input type="file" id="file-upload" style="display: none;">
+
+        <input type="text" id="user-input" placeholder="Type topic or question..." autocomplete="off">
+        <button id="summary-btn" class="btn btn-secondary" style="margin-right: 5px;">Summarize Doc</button>
+        <button id="send-btn" class="btn">Send</button>
+    </div>
+</div>
+{% endblock %}

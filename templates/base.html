@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Learning Companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <nav>
+            <a href="/" class="logo">Lumina AI</a>
+            <div class="nav-links">
+                <a href="/" class="{{ 'active' if request.path == '/' else '' }}">Dashboard</a>
+                <a href="/learn" class="{{ 'active' if request.path == '/learn' else '' }}">Learn</a>
+                <a href="/quiz" class="{{ 'active' if request.path == '/quiz' else '' }}">Quiz</a>
+                <a href="/logout" style="color: #fca5a5;">Logout</a>
+            </div>
+        </nav>
+
+        <main class="fade-in">
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer
+            style="margin-top: 50px; padding: 20px 0; border-top: var(--border); text-align: center; color: var(--text-muted); font-size: 0.9rem;">
+            <p>&copy; 2026 Lumina AI Learning Companion. All rights reserved.</p>
+            <p>Need Help? Contact Support or DM <a href="https://instagram.com/kumar_m.nikhil" target="_blank"
+                    style="color: var(--accent); text-decoration: none; font-weight: 600;">@kumar_m.nikhil</a></p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+
+</html>

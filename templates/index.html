@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<header style="margin-bottom: 40px; text-align: center;">
+    <h1 class="text-gradient">Welcome back, Learner.</h1>
+    <p>Your personal AI tutor is ready to help you master new concepts today.</p>
+</header>
+
+<div class="dashboard-grid">
+    <!-- Progress Overview -->
+    <div class="card stat-card">
+        <h3>Mastery Level</h3>
+        <div class="stat-value">{{ progress.topics_mastered }}</div>
+        <p>Topics Mastered</p>
+    </div>
+
+    <div class="card stat-card">
+        <h3>Current Streak</h3>
+        <div class="stat-value">{{ progress.current_streak }} <span style="font-size: 1.5rem;">🔥</span></div>
+        <p>Days Active</p>
+    </div>
+
+    <div class="card stat-card">
+        <h3>Total XP</h3>
+        <div class="stat-value">{{ progress.xp }}</div>
+        <p>Experience Points</p>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card" style="grid-column: 1 / -1;">
+        <h3>Recent Activity</h3>
+        <div style="margin-top: 15px;">
+            {% for activity in progress.recent_activity %}
+            <div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: var(--border);">
+                <div>
+                    <strong style="color: var(--text-main);">{{ activity.action }}</strong>
+                    <div style="font-size: 0.85rem; color: var(--text-muted);">{{ activity.time }}</div>
+                </div>
+                {% if activity.score != '-' %}
+                <span
+                    style="background: rgba(6, 182, 212, 0.2); color: var(--accent); padding: 4px 12px; border-radius: 20px; font-size: 0.9rem; font-weight: 600;">
+                    {{ activity.score }}
+                </span>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        <div style="margin-top: 25px; display: flex; gap: 15px;">
+            <a href="/learn" class="btn">Start Learning</a>
+            <a href="/quiz" class="btn btn-secondary">Take a Quiz</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
